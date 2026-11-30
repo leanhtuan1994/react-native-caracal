@@ -42,7 +42,7 @@ const topPadding = useScrollTopPadding();
 />
 ```
 
-Uniwind's `pt-safe-or-4` does not work here: iOS already adds the top inset to the scroll view, so it would double the gap on regular iPhones. For a `List` (FlashList), put the padding on `ListHeaderComponent` instead: FlashList drops the `contentContainerClassName` padding when `contentContainerStyle` is also set.
+Uniwind's `pt-safe-or-4` does not work here: iOS already adds the top inset to the scroll view, so it would double the gap on regular iPhones. The Home feed applies the top gap to its list header and passes the resolved side and bottom padding to LegendList through `contentContainerStyle`.
 
 **Read the window size from hooks, never once at import.** `Dimensions.get()` at module scope goes stale after the first fold. Use `useWindowDimensions()` or Uniwind breakpoints (`md:`), which update on every resize.
 

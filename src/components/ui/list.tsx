@@ -1,3 +1,1 @@
-import { FlashList as NFlashList } from '@shopify/flash-list';
-
-export const List = NFlashList;
+export { LegendList as List } from '@legendapp/list/react-native';

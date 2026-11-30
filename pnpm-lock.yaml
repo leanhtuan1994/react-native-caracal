@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  heroui-native@1.1.1:
+    hash: 36bb011302da90eb9e04ad250c17163d96fbf1b850bed3c2c249b8cd88fdeebc
+    path: patches/heroui-native@1.1.1.patch
+
 importers:
 
   .:
@@ -23,6 +28,9 @@ importers:
       '@hookform/resolvers':
         specifier: ^3.9.0
         version: 3.10.0(react-hook-form@7.76.0(react@19.3.0))
+      '@legendapp/list':
+        specifier: 3.9.2
+        version: 3.9.2(react-dom@19.3.0(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       '@lodev09/react-native-true-sheet':
         specifier: 4.1.2
         version: 4.1.2(c7a5ad2ed428afe2642731765eedf90b)
@@ -32,9 +40,6 @@ importers:
       '@radix-ui/react-presence':
         specifier: ^1.1.5
         version: 1.1.5(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@shopify/flash-list':
-        specifier: 2.3.3
-        version: 2.3.3(@babel/runtime@7.29.2)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       '@tanstack/react-query':
         specifier: ^5.52.1
         version: 5.100.11(react@19.3.0)
@@ -97,7 +102,7 @@ importers:
         version: 58.0.7(expo@58.1.0)(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))
       heroui-native:
         specifier: 1.1.1
-        version: 1.1.1(1caa15041fa1bc8da23a12a9847ec5b8)
+        version: 1.1.1(patch_hash=36bb011302da90eb9e04ad250c17163d96fbf1b850bed3c2c249b8cd88fdeebc)(1caa15041fa1bc8da23a12a9847ec5b8)
       i18next:
         specifier: ^23.14.0
         version: 23.16.8
@@ -1665,6 +1670,18 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
+  '@legendapp/list@3.9.2':
+    resolution: {integrity: sha512-xIrVg6Oy1UKbYXQPc2yBfWEWBFT6T+dZ4WOSUUKmOXSkr9PhcTRjmg03vGDZJBvLoN592bzgWqAo61vKig5KLg==}
+    peerDependencies:
+      react: '*'
+      react-dom: '*'
+      react-native: '*'
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
+      react-native:
+        optional: true
+
   '@lodev09/react-native-true-sheet@4.1.2':
     resolution: {integrity: sha512-YaKgXCgeP+BkgOkYoaDRJLn5a3/i88oa+uND0BR2p00zXVDSifx30FxsCrNQrCyijmRwpyH9iaFg3+v5/YhJag==}
     peerDependencies:
@@ -2290,13 +2307,6 @@ packages:
         optional: true
       zen-observable:
         optional: true
-
-  '@shopify/flash-list@2.3.3':
-    resolution: {integrity: sha512-77MXV5YKMo3B3XZtgNXBaELZVQOE0bDcQxH4D/qf0i3o6YkZWBoHeR0CkFXZBdyoZqgvsUe3kkr0qhQE9lVqtg==}
-    peerDependencies:
-      '@babel/runtime': '*'
-      react: '*'
-      react-native: '*'
 
   '@sinclair/typebox@0.27.10':
     resolution: {integrity: sha512-MTBk/3jGLNB2tVxv6uLlFh1iu64iYOQ2PbdOSK3NW8JZsmlaOh2q6sdtKowBhfw8QFLmYNzTW4/oK4uATIi6ZA==}
@@ -9410,6 +9420,14 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
+  '@legendapp/list@3.9.2(react-dom@19.3.0(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      use-sync-external-store: 1.6.0(react@19.3.0)
+    optionalDependencies:
+      react-dom: 19.3.0(react@19.3.0)
+      react-native: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0)
+
   '@lodev09/react-native-true-sheet@4.1.2(c7a5ad2ed428afe2642731765eedf90b)':
     dependencies:
       react: 19.3.0
@@ -9967,12 +9985,6 @@ snapshots:
       rxjs: 6.6.7
     transitivePeerDependencies:
       - zenObservable
-
-  '@shopify/flash-list@2.3.3(@babel/runtime@7.29.2)(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
-    dependencies:
-      '@babel/runtime': 7.29.2
-      react: 19.3.0
-      react-native: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0)
 
   '@sinclair/typebox@0.27.10': {}
 
@@ -12532,7 +12544,7 @@ snapshots:
     dependencies:
       hermes-estree: 0.36.1
 
-  heroui-native@1.1.1(1caa15041fa1bc8da23a12a9847ec5b8):
+  heroui-native@1.1.1(patch_hash=36bb011302da90eb9e04ad250c17163d96fbf1b850bed3c2c249b8cd88fdeebc)(1caa15041fa1bc8da23a12a9847ec5b8):
     dependencies:
       react: 19.3.0
       react-native: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0)
@@ -15729,7 +15741,6 @@ snapshots:
   use-sync-external-store@1.6.0(react@19.3.0):
     dependencies:
       react: 19.3.0
-    optional: true
 
   utils-merge@1.0.1: {}
 
