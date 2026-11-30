@@ -5,8 +5,11 @@ description: New features, improvements, and bug fixes for the Caracal React Nat
 
 For published template versions, see the [Git tags](https://github.com/leanhtuan1994/react-native-caracal/tags).
 
-## Unreleased
+## 10.3.0
 
+- The Home feed opens article details with a shared transition and a stretchable header. The brand mark also animates between sign-in and sign-up.
+- Refreshed the Caracal app icon and branding.
+- The project creation CLI now reports failed setup commands.
 - The shared `List` now re-exports LegendList from `@legendapp/list/react-native`. The Home feed enables item recycling.
 - Fixed a blank screen on web at startup. pnpm patches HeroUI Native `1.1.1` so `ScrollShadow` can load when React Native Web omits `Platform.constants`. Track the upstream fix in [HeroUI Native #552](https://github.com/heroui-inc/heroui-native/issues/552).
 - Updated HeroUI Native to `1.1.1`. The template’s `Modal` uses its TrueSheet-backed `BottomSheet`. Rebuild the native client. Migrate `snapPoints` to `detents` (for example, `[0.6, 0.9]`) and `onDismiss` to `onDidDismiss`. The default height fits the content.
