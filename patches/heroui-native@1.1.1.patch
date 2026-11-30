@@ -1,0 +1,26 @@
+diff --git a/lib/module/components/scroll-shadow/scroll-shadow.constants.js b/lib/module/components/scroll-shadow/scroll-shadow.constants.js
+index 4f47a824398e00b8215384d01ea91ddda601f065..68b28e8ec91f1be903d1ae8ff378495682f18483 100644
+--- a/lib/module/components/scroll-shadow/scroll-shadow.constants.js
++++ b/lib/module/components/scroll-shadow/scroll-shadow.constants.js
+@@ -36,6 +36,6 @@ export const DEFAULT_SCROLL_EVENT_THROTTLE = 16;
+ const {
+   major: RN_MAJOR = 0,
+   minor: RN_MINOR = 0
+-} = Platform.constants.reactNativeVersion ?? {};
++} = Platform.constants?.reactNativeVersion ?? {};
+ export const BACKGROUND_IMAGE_STYLE_KEY = RN_MAJOR > 0 || RN_MINOR >= 87 ? 'backgroundImage' : 'experimental_backgroundImage';
+ //# sourceMappingURL=scroll-shadow.constants.js.map
+\ No newline at end of file
+diff --git a/src/components/scroll-shadow/scroll-shadow.constants.ts b/src/components/scroll-shadow/scroll-shadow.constants.ts
+index ddbeb76dabb59dad5642a30e4b1717c0c4d9d9e9..2492cec5e6e95f4bde5902f6d4f5d1568d575fe2 100644
+--- a/src/components/scroll-shadow/scroll-shadow.constants.ts
++++ b/src/components/scroll-shadow/scroll-shadow.constants.ts
+@@ -32,7 +32,7 @@ export const DEFAULT_SCROLL_EVENT_THROTTLE = 16;
+  * @see https://reactnative.dev/docs/view-style-props#backgroundimage
+  */
+ const { major: RN_MAJOR = 0, minor: RN_MINOR = 0 } =
+-  Platform.constants.reactNativeVersion ?? {};
++  Platform.constants?.reactNativeVersion ?? {};
+ 
+ export const BACKGROUND_IMAGE_STYLE_KEY =
+   RN_MAJOR > 0 || RN_MINOR >= 87

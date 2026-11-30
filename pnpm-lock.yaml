@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  heroui-native@1.1.1:
+    hash: 36bb011302da90eb9e04ad250c17163d96fbf1b850bed3c2c249b8cd88fdeebc
+    path: patches/heroui-native@1.1.1.patch
+
 importers:
 
   .:
@@ -97,7 +102,7 @@ importers:
         version: 58.0.7(expo@58.1.0)(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))
       heroui-native:
         specifier: 1.1.1
-        version: 1.1.1(1caa15041fa1bc8da23a12a9847ec5b8)
+        version: 1.1.1(patch_hash=36bb011302da90eb9e04ad250c17163d96fbf1b850bed3c2c249b8cd88fdeebc)(1caa15041fa1bc8da23a12a9847ec5b8)
       i18next:
         specifier: ^23.14.0
         version: 23.16.8
@@ -12539,7 +12544,7 @@ snapshots:
     dependencies:
       hermes-estree: 0.36.1
 
-  heroui-native@1.1.1(1caa15041fa1bc8da23a12a9847ec5b8):
+  heroui-native@1.1.1(patch_hash=36bb011302da90eb9e04ad250c17163d96fbf1b850bed3c2c249b8cd88fdeebc)(1caa15041fa1bc8da23a12a9847ec5b8):
     dependencies:
       react: 19.3.0
       react-native: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0)

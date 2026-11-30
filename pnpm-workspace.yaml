@@ -1,2 +1,5 @@
 ignoredBuiltDependencies:
   - unrs-resolver
+
+patchedDependencies:
+  heroui-native@1.1.1: patches/heroui-native@1.1.1.patch
