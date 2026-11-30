@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import { cn } from 'heroui-native';
 import { useState } from 'react';
 import { useWindowDimensions } from 'react-native';
+import { useResolveClassNames } from 'uniwind';
 
 import { FocusedTransitionBoundary } from '@/components/focused-transition-boundary';
 import { AmbientBackground } from '@/components/glass';
@@ -26,6 +27,9 @@ export default function HomeScreen() {
   const { width } = useWindowDimensions();
   const numColumns = width >= TWO_COLUMN_MIN_WIDTH ? 2 : 1;
   const topPadding = useScrollTopPadding();
+  const contentStyle = useResolveClassNames(
+    'pr-safe-offset-5 pb-32 pl-safe-offset-5'
+  );
 
   return (
     <FocusedTransitionBoundary>
@@ -34,14 +38,14 @@ export default function HomeScreen() {
         <List
           testID="home-feed"
           data={data}
+          recycleItems
           keyExtractor={(post) => String(post.id)}
           numColumns={numColumns}
+          extraData={numColumns}
           contentInsetAdjustmentBehavior="automatic"
           keyboardShouldPersistTaps="handled"
-          contentContainerClassName="pr-safe-offset-5 pb-32 pl-safe-offset-5"
+          contentContainerStyle={contentStyle}
           ListHeaderComponent={
-            // On the header, not contentContainerStyle: FlashList then drops
-            // the safe-area padding from contentContainerClassName.
             <View style={{ paddingTop: topPadding }}>
               <FeedHeader
                 search={search}

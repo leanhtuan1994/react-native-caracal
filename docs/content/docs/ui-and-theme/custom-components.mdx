@@ -16,7 +16,7 @@ Located in `src/components/ui/`, these are some of the starter’s shared compon
 1. **Image** - Expo Image wrapper with Uniwind support
 2. **Text** - React Native text with template typography
 3. **ControlledInput** - Form input with react-hook-form integration
-4. **List** - FlashList re-export
+4. **List** - LegendList re-export
 5. **Modal** - Bottom sheet modal wrapper
 6. **FocusAwareStatusBar** - Status bar that updates on screen focus
 
@@ -153,7 +153,7 @@ export function LoginForm({ onSubmit }: { onSubmit: (data: FormData) => void }) 
 
 ## List Component
 
-`List` re-exports FlashList from `@shopify/flash-list`. Supply a `ListEmptyComponent` when the screen needs its own empty state. The feed’s empty-state component lives in `src/components/home/post-empty-state.tsx`.
+`List` re-exports LegendList from `@legendapp/list/react-native`. The Home feed enables `recycleItems` to reuse offscreen cells. Supply a `ListEmptyComponent` when the screen needs its own empty state. The feed’s empty-state component lives in `src/components/home/post-empty-state.tsx`.
 
 ## Modal Component
 
@@ -253,7 +253,7 @@ Create a custom component when:
 
 1. **HeroUI Native doesn't provide it** — for example, the template’s default typography
 2. **Specific integration needed** — like ControlledInput for react-hook-form
-3. **Performance optimization required** — like List wrapping FlashList
+3. **Performance optimization required** — like List wrapping LegendList
 4. **Platform-specific behavior** — like FocusAwareStatusBar for Expo Router
 
 **Don't create custom components for:**
@@ -386,6 +386,6 @@ import Animated from 'react-native-reanimated';
 - Image (Uniwind support)
 - Text (template typography)
 - ControlledInput (form integration)
-- List (FlashList wrapper)
+- List (LegendList wrapper)
 - Modal (bottom sheet)
 - FocusAwareStatusBar (Expo Router integration)

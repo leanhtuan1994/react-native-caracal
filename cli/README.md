@@ -100,7 +100,7 @@ Feedback and suggestions are always welcome. Feel free to open an issue or discu
 - [Expo Router](https://docs.expo.dev/router/introduction/)
 - [Uniwind](https://docs.uniwind.dev/)
 - [HeroUI Native](https://v3.heroui.com/docs/native/getting-started)
-- [Flash list](https://github.com/Shopify/flash-list)
+- [LegendList](https://legendapp.com/open-source/list/v3/react-native/getting-started/)
 - [React Query](https://tanstack.com/query/v4)
 - [Axios](https://axios-http.com/docs/intro)
 - [React Hook Form](https://react-hook-form.com/)
